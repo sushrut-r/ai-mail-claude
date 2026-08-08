@@ -1,0 +1,164 @@
+/* ============================================
+   AI EMAIL ASSISTANT — RESPONSIVE STYLES
+   ============================================ */
+
+/* ---- Tablet: 1024px ---- */
+@media (max-width: 1024px) {
+  :root { --sidebar-width: 220px; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats { gap: var(--space-6); }
+}
+
+/* ---- Small Laptop: 900px ---- */
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+    z-index: var(--z-modal);
+  }
+  .sidebar.mobile-open { transform: translateX(0); }
+  .topbar { grid-column: 1; padding: 0 var(--space-4); }
+  .main-content { grid-column: 1; }
+  .mobile-menu-btn { display: flex !important; }
+  .topbar-search-kbd { display: none; }
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: calc(var(--z-modal) - 1);
+  }
+  .sidebar-overlay.show { display: block; }
+}
+
+/* ---- Tablet Portrait: 768px ---- */
+@media (max-width: 768px) {
+  .main-content { padding: var(--space-4); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .hero-stats { flex-wrap: wrap; gap: var(--space-6); justify-content: center; }
+  .hero-stat-item { min-width: 80px; }
+  .features-section { padding: var(--space-10) var(--space-4); }
+  .notification-dropdown { width: 300px; }
+  .modal { margin: 0 var(--space-2); }
+  .modal-lg, .modal-xl { max-width: calc(100vw - var(--space-4)); }
+  .email-reader-actions { flex-wrap: wrap; }
+  .ai-quick-actions { gap: var(--space-1); }
+  .ai-quick-btn { font-size: 10px; padding: 4px 8px; }
+  .composer-ai-toolbar { gap: var(--space-1); }
+  .reply-style-bar { gap: var(--space-1); }
+  .reply-style-btn { font-size: 10px; padding: 3px 8px; }
+  .writing-score-label { width: 90px; font-size: var(--text-xs); }
+}
+
+/* ---- Mobile: 640px ---- */
+@media (max-width: 640px) {
+  :root { --header-height: 56px; }
+  .topbar { padding: 0 var(--space-3); }
+  .topbar-search { max-width: 180px; }
+  .topbar-search input { font-size: 13px; }
+  .main-content { padding: var(--space-3); }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .card { padding: var(--space-4); }
+  .stat-card { padding: var(--space-4); }
+  .stat-value { font-size: var(--text-2xl); }
+  .email-item { padding: var(--space-3); }
+  .email-avatar { width: 36px; height: 36px; font-size: var(--text-xs); }
+  .email-actions-quick { display: none; }
+  .hero-title { font-size: 2rem; }
+  .hero-subtitle { font-size: var(--text-base); }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .hero-stats { flex-direction: column; align-items: center; gap: var(--space-4); }
+  .section-title { font-size: 1.5rem; }
+  .auth-box { padding: var(--space-5); }
+  .modal-header { padding: var(--space-4); }
+  .modal-body { padding: var(--space-4); }
+  .modal-footer { padding: var(--space-3) var(--space-4); flex-direction: column-reverse; }
+  .modal-footer .btn { width: 100%; justify-content: center; }
+  .command-palette { margin: 0 var(--space-3); }
+  #command-palette-overlay { padding-top: 8vh; }
+  .tabs { overflow-x: auto; }
+  .tab-btn { white-space: nowrap; }
+  .contact-card { flex-wrap: wrap; }
+  .contact-actions { width: 100%; margin-left: 0; }
+  .priority-display { flex-direction: column; align-items: flex-start; }
+  .composer-field-label { width: 40px; font-size: var(--text-xs); }
+  .email-list-toolbar { flex-wrap: wrap; }
+  .page-title { font-size: var(--text-xl); }
+}
+
+/* ---- Extra Small: 400px ---- */
+@media (max-width: 400px) {
+  .grid-4 { grid-template-columns: 1fr; }
+  .topbar-search { max-width: 140px; }
+  .topbar-actions { gap: var(--space-1); }
+  .btn { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); }
+  .btn-lg { padding: var(--space-2) var(--space-4); font-size: var(--text-sm); }
+}
+
+/* ---- Mobile-only display toggle ---- */
+.mobile-menu-btn { display: none; }
+
+/* ---- Touch Optimizations ---- */
+@media (hover: none) {
+  .tilt-card { transform: none !important; }
+  .email-actions-quick { opacity: 1; }
+  .btn:hover { transform: none; }
+  .stat-card:hover { transform: none; }
+  .feature-card:hover { transform: none; }
+  .contact-card:hover { transform: none; }
+}
+
+/* ---- Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal, .reveal-scale, .reveal-left, .reveal-right { opacity: 1; transform: none; filter: none; }
+  .stagger-children > * { opacity: 1; transform: none; }
+  .float-animation, .float-animation-2, .float-animation-3 { animation: none; }
+  .hero-dashboard { animation: none; opacity: 1; transform: none; }
+  .orb-idle, .orb-analyzing, .orb-generating { animation: none; }
+  .typing-dot { animation: none; }
+  .voice-bar { animation: none; }
+  .glow-primary { animation: none; }
+  .notif-pulse::after { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---- High Contrast ---- */
+@media (prefers-contrast: high) {
+  :root {
+    --border-subtle: rgba(255, 255, 255, 0.15);
+    --border-light: rgba(255, 255, 255, 0.25);
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+  }
+}
+
+/* ---- Print ---- */
+@media print {
+  .sidebar, .topbar, .topbar-actions, .email-actions-quick, .ai-panel { display: none !important; }
+  .main-content { padding: 0; }
+  .email-reader-body { border: 1px solid #ccc; }
+}
+
+/* ---- Large Screens ---- */
+@media (min-width: 1440px) {
+  .features-section { padding: var(--space-16) var(--space-8); }
+  .hero-title { font-size: 5.5rem; }
+}
+
+/* ---- Fluid Utility ---- */
+.hide-mobile { }
+.show-mobile { display: none; }
+@media (max-width: 640px) {
+  .hide-mobile { display: none !important; }
+  .show-mobile { display: block !important; }
+}

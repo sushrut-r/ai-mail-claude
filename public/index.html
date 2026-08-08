@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InboxAI — AI-powered Email Assistant. Understand, prioritize, and respond to emails smarter.">
+  <meta name="theme-color" content="#0b0f1a">
+  <title>InboxAI — AI Email Assistant</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+<!-- ============================= -->
+<!-- LANDING SCREEN                -->
+<!-- ============================= -->
+<div id="landing-screen">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section" aria-label="Hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+
+    <div class="hero-badge" aria-label="New: AI Email Intelligence Platform">
+      <span class="hero-badge-dot" aria-hidden="true"></span>
+      <span>✨ AI Email Intelligence Platform</span>
+    </div>
+
+    <h1 class="hero-title">
+      Your Inbox.<br>
+      <span class="text-gradient">Supercharged by AI.</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Understand faster. Respond smarter. Never miss what matters.<br>
+      AI-powered email analysis, summarization, smart replies & security.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary btn-lg" id="cta-get-started" aria-label="Get started with InboxAI">
+        🚀 Get Started
+      </button>
+      <button class="btn btn-secondary btn-lg" id="cta-explore">
+        ✨ Explore Features
+      </button>
+      <button class="btn btn-ghost btn-lg" id="cta-demo">
+        ▶ Try Demo
+      </button>
+    </div>
+
+    <!-- Hero Dashboard Preview -->
+    <div class="hero-dashboard" aria-hidden="true" style="margin-top:60px;width:100%;max-width:800px;background:var(--bg-surface);border:1px solid var(--border-light);border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-xl)">
+      <div style="display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--border-subtle);background:var(--bg-surface-2)">
+        <div style="width:12px;height:12px;border-radius:50%;background:#ef4444"></div>
+        <div style="width:12px;height:12px;border-radius:50%;background:#f59e0b"></div>
+        <div style="width:12px;height:12px;border-radius:50%;background:#10b981"></div>
+        <div style="flex:1;height:24px;background:var(--bg-surface);border-radius:12px;margin:0 20px"></div>
+        <div style="font-size:12px;color:var(--text-muted)">InboxAI Demo</div>
+      </div>
+      <div style="display:grid;grid-template-columns:200px 1fr;height:240px">
+        <div style="background:var(--bg-surface);border-right:1px solid var(--border-subtle);padding:16px">
+          <div style="height:8px;background:var(--color-primary);border-radius:4px;margin-bottom:12px;width:80%"></div>
+          <div style="height:8px;background:var(--bg-surface-3);border-radius:4px;margin-bottom:8px;width:70%"></div>
+          <div style="height:8px;background:var(--bg-surface-3);border-radius:4px;margin-bottom:8px;width:85%"></div>
+          <div style="height:8px;background:var(--bg-surface-3);border-radius:4px;margin-bottom:8px;width:60%"></div>
+          <div style="height:8px;background:var(--bg-surface-3);border-radius:4px;margin-bottom:8px;width:75%"></div>
+        </div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:8px;align-items:center;padding:10px;background:var(--color-primary-faint);border:1px solid var(--border-primary);border-radius:10px">
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#06b6d4)"></div>
+            <div style="flex:1"><div style="height:8px;background:var(--text-primary);border-radius:4px;width:60%;margin-bottom:4px"></div><div style="height:6px;background:var(--bg-surface-3);border-radius:4px;width:80%"></div></div>
+            <div style="font-size:10px;color:var(--text-danger);font-weight:700">HIGH</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;padding:10px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:10px">
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#0891b2)"></div>
+            <div style="flex:1"><div style="height:8px;background:var(--text-secondary);border-radius:4px;width:70%;margin-bottom:4px"></div><div style="height:6px;background:var(--bg-surface-3);border-radius:4px;width:90%"></div></div>
+            <div style="font-size:10px;color:var(--text-success);font-weight:700">MED</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;padding:10px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:10px">
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#10b981,#059669)"></div>
+            <div style="flex:1"><div style="height:8px;background:var(--text-secondary);border-radius:4px;width:50%;margin-bottom:4px"></div><div style="height:6px;background:var(--bg-surface-3);border-radius:4px;width:75%"></div></div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:700">LOW</div>
+          </div>
+          <div style="padding:10px;background:linear-gradient(135deg,var(--color-primary-faint),rgba(6,182,212,.05));border:1px solid var(--border-primary);border-radius:10px">
+            <div style="font-size:10px;color:var(--color-primary-light);font-weight:700;margin-bottom:6px">🤖 AI Analysis Ready</div>
+            <div style="display:flex;gap:4px">
+              <div style="height:6px;background:var(--color-primary);border-radius:4px;width:40%"></div>
+              <div style="height:6px;background:var(--color-accent);border-radius:4px;width:25%"></div>
+              <div style="height:6px;background:var(--color-success);border-radius:4px;width:20%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat-item"><div class="hero-stat-value">21+</div><div class="hero-stat-label">Demo Emails</div></div>
+      <div class="hero-stat-item"><div class="hero-stat-value">15+</div><div class="hero-stat-label">AI Features</div></div>
+      <div class="hero-stat-item"><div class="hero-stat-value">3</div><div class="hero-stat-label">Languages</div></div>
+      <div class="hero-stat-item"><div class="hero-stat-value">100%</div><div class="hero-stat-label">Privacy Safe</div></div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features-section" id="features-section" aria-label="Features">
+    <div class="section-header">
+      <div class="section-tag reveal">Core Features</div>
+      <h2 class="section-title reveal reveal-delay-1">Everything You Need to Master Your Inbox</h2>
+      <p class="section-desc reveal reveal-delay-2">AI-powered tools that understand, prioritize, protect, and respond — all in one place.</p>
+    </div>
+    <div class="grid grid-3 stagger-children">
+      <div class="feature-card tilt-card">
+        <div class="feature-icon">🧠</div>
+        <h3 class="feature-title">AI Summarization</h3>
+        <p class="feature-desc">Get TL;DR summaries, key points, intent detection, and reading time saved — instantly.</p>
+      </div>
+      <div class="feature-card tilt-card">
+        <div class="feature-icon">↩️</div>
+        <h3 class="feature-title">Smart Replies</h3>
+        <p class="feature-desc">3 context-aware reply options with one-click tone customization — Professional, Friendly, Formal.</p>
+      </div>
+      <div class="feature-card tilt-card">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Priority Detection</h3>
+        <p class="feature-desc">Auto-classify emails as High/Medium/Low with confidence score and reasoning.</p>
+      </div>
+      <div class="feature-card tilt-card">
+        <div class="feature-icon">✅</div>
+        <h3 class="feature-title">Task Extraction</h3>
+        <p class="feature-desc">Extract action items and deadlines from emails and add them to your task list.</p>
+      </div>
+      <div class="feature-card tilt-card">
+        <div class="feature-icon">🛡</div>
+        <h3 class="feature-title">Phishing Detection</h3>
+        <p class="feature-desc">AI analyzes suspicious links, urgent requests, and sender impersonation patterns.</p>
+      </div>
+      <div class="feature-card tilt-card">
+        <div class="feature-icon">💭</div>
+        <h3 class="feature-title">Sentiment Analysis</h3>
+        <p class="feature-desc">Detect emotional tone — Positive, Negative, Neutral — with confidence and reason.</p>
+      </div>
+      <div class="feature-card tilt-card">
+        <div class="feature-icon">🌐</div>
+        <h3 class="feature-title">Multilingual AI</h3>
+        <p class="feature-desc">Support for English, Hindi, and Hinglish. AI features adapt to your language.</p>
+      </div>
+      <div class="feature-card tilt-card">
+        <div class="feature-icon">🔊</div>
+        <h3 class="feature-title">Voice Summaries</h3>
+        <p class="feature-desc">Listen to email summaries using Web Speech API — hands-free email management.</p>
+      </div>
+      <div class="feature-card tilt-card">
+        <div class="feature-icon">🔍</div>
+        <h3 class="feature-title">Ask My Inbox</h3>
+        <p class="feature-desc">Ask natural language questions. "What are my deadlines?" "Find urgent emails."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH SECTION -->
+  <section id="auth-section" style="padding:var(--space-16) var(--space-4);background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(99,102,241,.08) 0%,transparent 70%)">
+    <div style="max-width:460px;margin:0 auto">
+      <div class="auth-box reveal-scale">
+        <div class="auth-logo">
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px">
+            <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--color-primary),var(--color-accent));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px">🤖</div>
+            <span style="font-size:var(--text-xl);font-weight:800;background:linear-gradient(135deg,var(--text-primary),var(--text-accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">InboxAI</span>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs" style="margin-bottom:var(--space-5)">
+          <button class="tab-btn auth-tab-btn active" data-target="login-form" aria-selected="true">Sign In</button>
+          <button class="tab-btn auth-tab-btn" data-target="signup-form" aria-selected="false">Sign Up</button>
+          <button class="tab-btn auth-tab-btn" data-target="otp-form" aria-selected="false">OTP Login</button>
+        </div>
+
+        <div class="auth-demo-badge" role="note">⚠ Demo Mode — No real data is sent or stored online</div>
+
+        <!-- Login Form -->
+        <div id="login-form" class="auth-form">
+          <h2 class="auth-title">Welcome Back</h2>
+          <p class="auth-subtitle">Sign in to your AI Email Assistant</p>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-input" placeholder="student@college.edu" autocomplete="email" value="student@college.edu">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••" autocomplete="current-password" value="demo1234">
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" id="login-btn">🔑 Sign In</button>
+          <div class="auth-divider">or</div>
+          <button class="btn btn-secondary" style="width:100%;justify-content:center" id="demo-btn">▶ Try Demo (No Account)</button>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signup-form" class="auth-form" style="display:none">
+          <h2 class="auth-title">Create Account</h2>
+          <p class="auth-subtitle">Join InboxAI Demo</p>
+          <div class="form-group">
+            <label class="form-label" for="signup-email">Email Address</label>
+            <input type="email" id="signup-email" class="form-input" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Password</label>
+            <input type="password" id="signup-password" class="form-input" placeholder="Min 6 characters" autocomplete="new-password">
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" id="signup-btn">🚀 Create Account</button>
+        </div>
+
+        <!-- OTP Form -->
+        <div id="otp-form" class="auth-form" style="display:none">
+          <h2 class="auth-title">OTP Login</h2>
+          <p class="auth-subtitle">Enter your mobile number</p>
+          <div class="auth-demo-badge">⚠ Demo OTP — No real SMS sent. OTP is: 1234</div>
+          <div class="form-group">
+            <label class="form-label" for="otp-mobile">Mobile Number</label>
+            <input type="tel" id="otp-mobile" class="form-input" placeholder="10-digit mobile number" autocomplete="tel">
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" id="otp-send-btn">📲 Send OTP</button>
+          <div id="otp-step2" style="display:none;margin-top:16px">
+            <div class="form-group">
+              <label class="form-label" for="otp-input">Enter OTP</label>
+              <input type="text" id="otp-input" class="form-input" placeholder="1234" maxlength="6" autocomplete="one-time-code">
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center" id="otp-verify-btn">✅ Verify OTP</button>
+          </div>
+        </div>
+
+        <div class="auth-footer">By signing in you agree this is a demo application. No real data is processed.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO BUTTON -->
+  <div style="text-align:center;padding:var(--space-8);border-top:1px solid var(--border-subtle)">
+    <button class="btn btn-primary btn-lg glow-primary" id="run-demo-btn">
+      ▶ Run Demo — See All Features
+    </button>
+    <p style="color:var(--text-muted);font-size:var(--text-sm);margin-top:12px">No account required. Explore the full product in demo mode.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="padding:var(--space-8) var(--space-6);text-align:center;border-top:1px solid var(--border-subtle)">
+    <div style="font-size:var(--text-sm);color:var(--text-muted)">
+      🤖 <strong style="color:var(--text-secondary)">InboxAI</strong> — AI Email Assistant · Demo Application · Built with HTML5 + CSS3 + Vanilla JS
+      <br><span style="font-size:var(--text-xs)">🔒 All demo data is stored locally on your device. No data leaves your browser.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================= -->
+<!-- APP SCREEN                    -->
+<!-- ============================= -->
+<div id="app-screen" class="app-shell" style="display:none" role="application" aria-label="InboxAI Email Assistant">
+
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div id="sidebar-overlay" class="sidebar-overlay" role="presentation"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="sidebar-header">
+      <a class="sidebar-logo" href="#" onclick="navigateTo('view-dashboard');return false;" aria-label="InboxAI Home">
+        <div class="sidebar-logo-icon" aria-hidden="true">🤖</div>
+        <span class="sidebar-logo-text">InboxAI</span>
+      </a>
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+    </div>
+
+    <button class="sidebar-compose-btn" id="sidebar-compose-btn" aria-label="Compose new email">
+      <span class="btn-icon">✏️</span>
+      <span>Compose</span>
+    </button>
+
+    <nav class="sidebar-nav" aria-label="Email navigation">
+      <div class="sidebar-section-label">Inbox</div>
+      <div class="nav-item active" data-view="view-dashboard" role="button" tabindex="0" aria-label="Dashboard">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </div>
+      <div class="nav-item" data-view="view-inbox" role="button" tabindex="0" aria-label="Inbox">
+        <span class="nav-icon">📬</span><span>Inbox</span>
+        <span class="nav-badge" id="nav-inbox-badge"></span>
+      </div>
+      <div class="nav-item" data-view="view-inbox" role="button" tabindex="0" aria-label="Starred">
+        <span class="nav-icon">⭐</span><span>Starred</span>
+      </div>
+      <div class="nav-item" data-view="view-inbox" role="button" tabindex="0" aria-label="Spam">
+        <span class="nav-icon">🚫</span><span>Spam</span>
+        <span class="nav-badge danger" id="nav-spam-badge"></span>
+      </div>
+
+      <div class="sidebar-section-label">AI Features</div>
+      <div class="nav-item" data-view="view-ask-inbox" role="button" tabindex="0" aria-label="Ask My Inbox">
+        <span class="nav-icon">🤖</span><span>Ask My Inbox</span>
+      </div>
+      <div class="nav-item" data-view="view-search" role="button" tabindex="0" aria-label="Search">
+        <span class="nav-icon">🔍</span><span>Search</span>
+      </div>
+
+      <div class="sidebar-section-label">Productivity</div>
+      <div class="nav-item" data-view="view-tasks" role="button" tabindex="0" aria-label="Tasks">
+        <span class="nav-icon">✅</span><span>Tasks</span>
+        <span class="nav-badge warning" id="nav-tasks-badge"></span>
+      </div>
+      <div class="nav-item" data-view="view-calendar" role="button" tabindex="0" aria-label="Calendar">
+        <span class="nav-icon">📅</span><span>Calendar</span>
+      </div>
+      <div class="nav-item" data-view="view-contacts" role="button" tabindex="0" aria-label="Contacts">
+        <span class="nav-icon">👥</span><span>Contacts</span>
+      </div>
+
+      <div class="sidebar-section-label">Insights</div>
+      <div class="nav-item" data-view="view-analytics" role="button" tabindex="0" aria-label="Analytics">
+        <span class="nav-icon">📈</span><span>Analytics</span>
+      </div>
+      <div class="nav-item" data-view="view-security" role="button" tabindex="0" aria-label="Security">
+        <span class="nav-icon">🔒</span><span>Security</span>
+      </div>
+      <div class="nav-item" data-view="view-settings" role="button" tabindex="0" aria-label="Settings">
+        <span class="nav-icon">⚙️</span><span>Settings</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" aria-hidden="true">ST</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Student User</div>
+          <div class="sidebar-user-email">student@college.edu</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar" role="banner">
+    <button class="topbar-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open sidebar menu">☰</button>
+
+    <div class="topbar-search" role="search">
+      <span class="topbar-search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="topbar-search" placeholder="Search emails... (Cmd+K for commands)" 
+             aria-label="Search emails" autocomplete="off">
+      <span class="topbar-search-kbd" aria-hidden="true">⌘K</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-primary btn-sm" onclick="runDemo()" aria-label="Run demo tour">▶ Demo</button>
+
+      <!-- Language Selector -->
+      <div class="lang-selector" style="position:relative">
+        <button class="topbar-btn" id="lang-btn" aria-label="Change language" style="width:auto;padding:0 10px;font-size:var(--text-xs)">
+          🌐 English
+        </button>
+        <div class="lang-dropdown" id="lang-dropdown" role="listbox" aria-label="Select language">
+          <div class="lang-option active" data-lang="en" role="option" tabindex="0">🇬🇧 English</div>
+          <div class="lang-option" data-lang="hi" role="option" tabindex="0">🇮🇳 हिन्दी</div>
+          <div class="lang-option" data-lang="hinglish" role="option" tabindex="0">🇮🇳 Hinglish</div>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div style="position:relative">
+        <button class="topbar-btn" id="notif-btn" aria-label="Notifications" aria-haspopup="true">
+          🔔
+          <span class="badge" style="position:absolute;top:-4px;right:-4px;font-size:9px;min-width:16px;height:16px;background:var(--color-danger);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;border:2px solid var(--bg-surface)"></span>
+        </button>
+        <div id="notification-dropdown" class="notification-dropdown" role="dialog" aria-label="Notifications" aria-hidden="true">
+          <div class="notif-header">
+            <span class="notif-title">Notifications</span>
+            <button class="btn btn-ghost btn-sm" id="mark-all-read">Mark all read</button>
+          </div>
+          <div class="notif-list" id="notif-list"></div>
+        </div>
+      </div>
+
+      <button class="topbar-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
+      <button class="topbar-btn" id="open-command-btn" aria-label="Open command palette (Ctrl+K)" title="Command Palette (Ctrl+K)">⌨️</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content" role="main">
+
+    <!-- Demo Banner -->
+    <div class="demo-mode-banner" role="note">
+      <div class="demo-mode-text"><strong>🔬 Demo Mode</strong> — AI features use local analysis on demo emails. No real emails are sent or received.</div>
+      <div class="flex gap-2">
+        <button class="btn btn-sm btn-primary" onclick="runDemo()">▶ Auto Demo</button>
+        <button class="btn btn-sm btn-secondary" onclick="openComposer()">✏️ Compose</button>
+      </div>
+    </div>
+
+    <!-- ======================== -->
+    <!-- VIEW: DASHBOARD           -->
+    <!-- ======================== -->
+    <section id="view-dashboard" class="view active" aria-label="Dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">👋 Good morning, Student!</h1>
+          <p class="page-subtitle">Here's your AI-powered inbox overview for today</p>
+        </div>
+        <button class="btn btn-primary" onclick="runDemo()">▶ Run Full Demo</button>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="grid grid-4" style="margin-bottom:var(--space-6)">
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(99,102,241,.1)"><span>📬</span></div>
+          <div class="stat-body"><div class="stat-value" id="dash-unread-count">0</div><div class="stat-label">Unread Emails</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(239,68,68,.1)"><span>⚡</span></div>
+          <div class="stat-body"><div class="stat-value" id="dash-high-count">0</div><div class="stat-label">High Priority</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(16,185,129,.1)"><span>✅</span></div>
+          <div class="stat-body"><div class="stat-value" id="dash-tasks-count">0</div><div class="stat-label">Pending Tasks</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(239,68,68,.1)"><span>🛡</span></div>
+          <div class="stat-body"><div class="stat-value" id="dash-threats-count">0</div><div class="stat-label">Threats Detected</div></div>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:var(--space-6);margin-bottom:var(--space-6)">
+
+        <!-- AI Command Center -->
+        <div class="ai-command-center" style="grid-column:1/-1">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="ai-orb-container">
+                <div class="ai-orb" aria-hidden="true"><div class="ai-orb-inner"></div><div class="ai-orb-ring"></div><div class="ai-orb-ring-2"></div></div>
+                <div>
+                  <div style="font-size:var(--text-xl);font-weight:800">AI Command Center</div>
+                  <div class="ai-orb-status">AI Ready — Ask anything about your inbox</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ai-command-input-wrap">
+            <input type="text" class="ai-command-input" placeholder="Ask your inbox anything... e.g. 'What are my deadlines?'" 
+                   id="dash-ask-input" aria-label="Ask AI about your inbox">
+            <button class="btn btn-primary" onclick="handleDashAsk()" aria-label="Ask AI">Ask AI →</button>
+          </div>
+          <div class="ai-quick-actions">
+            <button class="ai-quick-btn" onclick="setAskQuestion('Summarize my inbox');navigateTo('view-ask-inbox')">📊 Summarize Inbox</button>
+            <button class="ai-quick-btn" onclick="setAskQuestion('Find urgent emails');navigateTo('view-ask-inbox')">⚡ Find Urgent</button>
+            <button class="ai-quick-btn" onclick="setAskQuestion('What are my deadlines?');navigateTo('view-ask-inbox')">📅 Deadlines</button>
+            <button class="ai-quick-btn" onclick="setAskQuestion('Are there any suspicious emails?');navigateTo('view-ask-inbox')">🔒 Security Scan</button>
+            <button class="ai-quick-btn" onclick="openComposer()">✏️ Compose with AI</button>
+          </div>
+          <div id="dash-ask-result" style="display:none;margin-top:16px;padding:16px;background:var(--bg-surface);border-radius:var(--radius-xl);border:1px solid var(--border-subtle)"></div>
+        </div>
+
+        <!-- Inbox Overview -->
+        <div class="inbox-summary-card">
+          <div class="inbox-summary-header">
+            <span class="inbox-summary-title">📬 Inbox Overview</span>
+            <button class="btn btn-sm btn-ghost" onclick="navigateTo('view-inbox')">View All</button>
+          </div>
+          <div id="mini-inbox-list"></div>
+        </div>
+
+        <!-- Security Overview -->
+        <div class="card">
+          <div class="flex items-center justify-between" style="margin-bottom:16px">
+            <h3 style="font-weight:700">🔒 Security Overview</h3>
+            <button class="btn btn-sm btn-ghost" onclick="navigateTo('view-security')">Details</button>
+          </div>
+          <div id="dash-security-score"></div>
+        </div>
+
+        <!-- Upcoming Deadlines -->
+        <div class="card">
+          <div class="flex items-center justify-between" style="margin-bottom:16px">
+            <h3 style="font-weight:700">📅 Upcoming Deadlines</h3>
+            <button class="btn btn-sm btn-ghost" onclick="navigateTo('view-tasks')">All Tasks</button>
+          </div>
+          <div id="upcoming-deadlines-list"></div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="flex items-center justify-between" style="margin-bottom:16px">
+            <h3 style="font-weight:700">🕐 Recent Activity</h3>
+            <button class="btn btn-sm btn-ghost" onclick="navigateTo('view-inbox')">Inbox</button>
+          </div>
+          <div id="recent-activity-list"></div>
+        </div>
+      </div>
+
+      <!-- AI Impact Section -->
+      <div class="card" style="margin-bottom:var(--space-6)">
+        <div class="flex items-center justify-between" style="margin-bottom:var(--space-5)">
+          <div>
+            <h2 style="font-size:var(--text-xl);font-weight:800">🧠 AI Impact</h2>
+            <p style="font-size:var(--text-sm);color:var(--text-muted)">How InboxAI is saving you time and keeping you safe</p>
+          </div>
+        </div>
+        <div class="grid grid-4">
+          <div class="impact-card">
+            <div class="impact-icon">⏱</div>
+            <div class="impact-value text-gradient" id="impact-time">0</div>
+            <div class="impact-label">Minutes Saved</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-icon">📧</div>
+            <div class="impact-value text-gradient" id="impact-analyzed">0</div>
+            <div class="impact-label">Emails Analyzed</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-icon">✅</div>
+            <div class="impact-value text-gradient" id="impact-tasks">0</div>
+            <div class="impact-label">Tasks Extracted</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-icon">🛡</div>
+            <div class="impact-value text-gradient" id="impact-threats">0</div>
+            <div class="impact-label">Threats Blocked</div>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding:16px;background:var(--bg-surface-2);border-radius:var(--radius-xl);font-size:var(--text-xs);color:var(--text-muted);display:flex;align-items:center;gap:12px">
+          <span>🔒</span>
+          <span id="impact-important" style="display:none"></span>
+          <span>All AI analysis runs locally on your device. No email data is sent to external servers in Demo Mode.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VIEW: INBOX               -->
+    <!-- ======================== -->
+    <section id="view-inbox" class="view" aria-label="Inbox">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">📬 Inbox</h1>
+          <p class="page-subtitle">AI-organized and priority-detected emails</p>
+        </div>
+        <button class="btn btn-primary" onclick="openComposer()">✏️ Compose</button>
+      </div>
+
+      <div class="email-list-toolbar">
+        <div class="email-filters" role="group" aria-label="Email filters">
+          <button class="tag active email-filter-btn" data-filter="inbox">All</button>
+          <button class="tag email-filter-btn" data-filter="unread">Unread</button>
+          <button class="tag email-filter-btn" data-filter="Work">Work</button>
+          <button class="tag email-filter-btn" data-filter="College">College</button>
+          <button class="tag email-filter-btn" data-filter="Personal">Personal</button>
+          <button class="tag email-filter-btn" data-filter="Finance">Finance</button>
+          <button class="tag email-filter-btn" data-filter="Promotions">Promotions</button>
+          <button class="tag email-filter-btn" data-filter="Spam">Spam</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="renderEmailList('inbox')" style="margin-left:auto">🔄 Refresh</button>
+      </div>
+
+      <div id="email-list" role="list" aria-label="Emails"></div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VIEW: EMAIL READER        -->
+    <!-- ======================== -->
+    <section id="view-email-reader" class="view" aria-label="Email Reader">
+      <div class="page-header">
+        <button class="btn btn-ghost btn-sm" onclick="navigateTo('view-inbox')" aria-label="Back to inbox">← Back</button>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="analyzeEmailWithAI(App.currentEmailId)" aria-label="Analyze email with AI">🤖 AI Analyze</button>
+        </div>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 380px;gap:var(--space-4)">
+        <div id="email-reader-content" aria-label="Email content"></div>
+        <div id="ai-analysis-panel" style="display:flex;flex-direction:column;gap:0" aria-label="AI analysis results">
+          <div style="text-align:center;padding:40px 20px;color:var(--text-muted);background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-xl)">
+            <div style="font-size:48px;margin-bottom:12px">🤖</div>
+            <div style="font-size:var(--text-base);font-weight:700;color:var(--text-secondary)">AI Analysis Ready</div>
+            <div style="font-size:var(--text-sm);margin-top:8px">Click "AI Analyze" to get insights</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VIEW: ASK MY INBOX        -->
+    <!-- ======================== -->
+    <section id="view-ask-inbox" class="view" aria-label="Ask My Inbox">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">🤖 Ask My Inbox</h1>
+          <p class="page-subtitle">Ask natural language questions about your emails</p>
+        </div>
+      </div>
+
+      <div class="ai-command-center" style="margin-bottom:var(--space-6)">
+        <div class="ai-orb-container">
+          <div class="ai-orb" aria-hidden="true"><div class="ai-orb-inner"></div><div class="ai-orb-ring"></div></div>
+          <div>
+            <div style="font-size:var(--text-lg);font-weight:800">Ask Anything About Your Inbox</div>
+            <div class="ai-orb-status">AI responses are grounded only in your demo inbox data</div>
+          </div>
+        </div>
+        <div class="ai-command-input-wrap">
+          <input type="text" class="ai-command-input" id="ask-inbox-input" 
+                 placeholder="e.g. Which emails are unread? What are my deadlines? Show emails from Rahul."
+                 aria-label="Ask about your inbox">
+          <button class="btn btn-primary" id="ask-inbox-btn" aria-label="Submit question">Ask →</button>
+        </div>
+        <div class="ai-quick-actions" id="ask-quick-questions" aria-label="Quick questions"></div>
+      </div>
+
+      <div id="ask-inbox-result" style="display:none" aria-live="polite" aria-label="AI response"></div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VIEW: SEARCH              -->
+    <!-- ======================== -->
+    <section id="view-search" class="view" aria-label="Search Results">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">🔍 Search</h1>
+          <p class="page-subtitle" id="search-query-display">Enter a query in the search bar above</p>
+        </div>
+      </div>
+      <div style="margin-bottom:16px;padding:16px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-xl)">
+        <div class="text-xs text-muted" style="margin-bottom:8px;font-weight:700">Search Operators</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <code class="tag" onclick="document.getElementById('topbar-search').value='from:';document.getElementById('topbar-search').focus()" style="cursor:pointer">from:name</code>
+          <code class="tag" onclick="document.getElementById('topbar-search').value='subject:';document.getElementById('topbar-search').focus()" style="cursor:pointer">subject:word</code>
+          <code class="tag" onclick="document.getElementById('topbar-search').value='is:unread';document.getElementById('topbar-search').dispatchEvent(new Event('input'))" style="cursor:pointer">is:unread</code>
+          <code class="tag" onclick="document.getElementById('topbar-search').value='is:starred';document.getElementById('topbar-search').dispatchEvent(new Event('input'))" style="cursor:pointer">is:starred</code>
+          <code class="tag" onclick="document.getElementById('topbar-search').value='has:attachment';document.getElementById('topbar-search').dispatchEvent(new Event('input'))" style="cursor:pointer">has:attachment</code>
+          <code class="tag" onclick="document.getElementById('topbar-search').value='is:important';document.getElementById('topbar-search').dispatchEvent(new Event('input'))" style="cursor:pointer">is:important</code>
+        </div>
+      </div>
+      <div id="search-results" aria-label="Search results" aria-live="polite"></div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VIEW: TASKS               -->
+    <!-- ======================== -->
+    <section id="view-tasks" class="view" aria-label="Tasks">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">✅ Action Items</h1>
+          <p class="page-subtitle">Tasks extracted from your emails and added manually</p>
+        </div>
+        <button class="btn btn-primary" onclick="openAddTaskModal()" aria-label="Add new task">+ Add Task</button>
+      </div>
+      <div id="tasks-list" aria-label="Task list"></div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VIEW: CALENDAR            -->
+    <!-- ======================== -->
+    <section id="view-calendar" class="view" aria-label="Calendar">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">📅 Calendar</h1>
+          <p class="page-subtitle">Meetings and deadlines extracted from your emails</p>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <div id="calendar-container" aria-label="Calendar"></div>
+        </div>
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:16px">Events & Deadlines</h3>
+          <div id="calendar-events-list" aria-label="Calendar events"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VIEW: CONTACTS            -->
+    <!-- ======================== -->
+    <section id="view-contacts" class="view" aria-label="Contacts">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">👥 Contacts</h1>
+          <p class="page-subtitle">People from your emails</p>
+        </div>
+      </div>
+      <div id="contacts-list" style="display:flex;flex-direction:column;gap:var(--space-2)" aria-label="Contacts list"></div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VIEW: ANALYTICS           -->
+    <!-- ======================== -->
+    <section id="view-analytics" class="view" aria-label="Analytics">
+      <div class="page-header">
+        <h1 class="page-title">📈 Analytics</h1>
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom:var(--space-6)">
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(99,102,241,.1)">📧</div>
+          <div class="stat-body"><div class="stat-value" id="analytics-total">0</div><div class="stat-label">Total Emails</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(239,68,68,.1)">📭</div>
+          <div class="stat-body"><div class="stat-value" id="analytics-unread">0</div><div class="stat-label">Unread</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(16,185,129,.1)">📤</div>
+          <div class="stat-body"><div class="stat-value" id="analytics-response">0%</div><div class="stat-label">Response Rate</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(245,158,11,.1)">⭐</div>
+          <div class="stat-body"><div class="stat-value" id="analytics-starred">0</div><div class="stat-label">Starred</div></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom:var(--space-6)">
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:16px">📊 Emails This Week</h3>
+          <div id="emails-per-day-chart"></div>
+        </div>
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:16px">💭 Sentiment Distribution</h3>
+          <div id="sentiment-chart"></div>
+        </div>
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:16px">📁 Category Breakdown</h3>
+          <div id="category-chart"></div>
+        </div>
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:16px">⚡ Priority Breakdown</h3>
+          <div id="priority-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VIEW: SECURITY CENTER     -->
+    <!-- ======================== -->
+    <section id="view-security" class="view" aria-label="Security Center">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">🔒 Security Center</h1>
+          <p class="page-subtitle">AI-assisted security analysis of your inbox</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom:var(--space-6)">
+        <div class="card" style="display:flex;align-items:center;gap:24px">
+          <div id="security-score-ring" aria-label="Security score ring"></div>
+          <div>
+            <h3 style="font-weight:700;margin-bottom:8px">Inbox Security Score</h3>
+            <div class="grid" style="grid-template-columns:auto 1fr;gap:8px 16px">
+              <div class="text-xs text-muted">Emails Scanned</div><div class="text-xs font-weight:700" id="sec-scanned">0</div>
+              <div class="text-xs text-muted">Spam Detected</div><div class="text-xs" id="sec-spam">0</div>
+              <div class="text-xs text-muted">Phishing Warnings</div><div class="text-xs" id="sec-phishing">0</div>
+              <div class="text-xs text-muted">Suspicious</div><div class="text-xs" id="sec-suspicious">0</div>
+              <div class="text-xs text-muted">Suspicious Links</div><div class="text-xs" id="sec-links">0</div>
+            </div>
+            <div style="margin-top:12px;padding:8px;background:var(--bg-surface-2);border-radius:var(--radius-lg);font-size:var(--text-xs);color:var(--text-muted)">
+              ⚠ AI-assisted analysis. Not a guaranteed security verdict.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:16px">🛡 Security Tips</h3>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;gap:10px;font-size:var(--text-sm)"><span>🔴</span><span>Never share passwords or OTPs via email</span></div>
+            <div style="display:flex;gap:10px;font-size:var(--text-sm)"><span>🟡</span><span>Verify sender domains before clicking links</span></div>
+            <div style="display:flex;gap:10px;font-size:var(--text-sm)"><span>🟢</span><span>Real banks never ask for PINs via email</span></div>
+            <div style="display:flex;gap:10px;font-size:var(--text-sm)"><span>🔴</span><span>Urgent threats with deadlines = likely phishing</span></div>
+            <div style="display:flex;gap:10px;font-size:var(--text-sm)"><span>🟡</span><span>Check sender email domain, not just the name</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-weight:700;margin-bottom:16px">⚠ Detected Threats</h3>
+        <div id="security-threat-list" aria-label="Security threats" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VIEW: SETTINGS            -->
+    <!-- ======================== -->
+    <section id="view-settings" class="view" aria-label="Settings">
+      <div class="page-header">
+        <h1 class="page-title">⚙️ Settings</h1>
+      </div>
+
+      <div class="card" style="max-width:640px">
+        <div class="settings-section">
+          <h2 class="settings-section-title">Account</h2>
+          <div class="settings-row">
+            <div><div class="settings-label">Email</div><div class="settings-desc">student@college.edu</div></div>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Mode</div><div class="settings-desc">Demo Mode Active</div></div>
+            <span class="badge badge-warning">Demo</span>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">AI Features</h2>
+          <div class="settings-row">
+            <div><div class="settings-label">Auto-summarize emails</div><div class="settings-desc">Automatically generate summaries when opening emails</div></div>
+            <label class="toggle"><input type="checkbox" checked aria-label="Auto-summarize"><span class="toggle-track"></span></label>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Priority detection</div><div class="settings-desc">AI classifies email priority automatically</div></div>
+            <label class="toggle"><input type="checkbox" checked aria-label="Priority detection"><span class="toggle-track"></span></label>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Phishing alerts</div><div class="settings-desc">Show warnings for suspicious emails</div></div>
+            <label class="toggle"><input type="checkbox" checked aria-label="Phishing alerts"><span class="toggle-track"></span></label>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Voice summaries</div><div class="settings-desc">Enable text-to-speech email summaries</div></div>
+            <label class="toggle"><input type="checkbox" checked aria-label="Voice summaries"><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">Privacy & Data</h2>
+          <div style="padding:16px;background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2);border-radius:var(--radius-xl);margin-bottom:16px">
+            <div style="font-size:var(--text-sm);font-weight:700;color:var(--text-warning);margin-bottom:8px">🔒 Privacy Notice</div>
+            <div style="font-size:var(--text-xs);color:var(--text-secondary);line-height:1.7">
+              • All demo data is stored locally in your browser (localStorage)<br>
+              • No real emails are sent, received, or stored on any server<br>
+              • No OTP is actually sent — this is a frontend demo only<br>
+              • No API keys are embedded in the JavaScript code<br>
+              • AI analysis runs entirely in your browser using pattern matching<br>
+              • Clearing browser data will reset all demo data
+            </div>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Clear all data</div><div class="settings-desc">Reset demo to initial state</div></div>
+            <button class="btn btn-danger btn-sm" id="settings-clear-data">Clear Data</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">Account Actions</h2>
+          <div class="settings-row">
+            <div><div class="settings-label">Sign Out</div><div class="settings-desc">Return to landing page</div></div>
+            <button class="btn btn-ghost btn-sm" id="settings-logout">🚪 Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================= -->
+<!-- EMAIL COMPOSER MODAL          -->
+<!-- ============================= -->
+<div class="modal-overlay" id="composer-modal" style="display:none" role="dialog" aria-modal="true" aria-label="Compose Email">
+  <div class="modal modal-lg">
+    <div class="composer-header">
+      <h2 class="modal-title">✏️ New Email</h2>
+      <button class="btn btn-ghost btn-sm" id="composer-close" aria-label="Close composer">✕</button>
+    </div>
+
+    <div class="composer-field">
+      <label class="composer-field-label" for="composer-to">To</label>
+      <input type="email" id="composer-to" class="composer-field-input" placeholder="recipient@example.com" autocomplete="email">
+    </div>
+    <div class="composer-field">
+      <label class="composer-field-label" for="composer-cc">CC</label>
+      <input type="email" id="composer-cc" class="composer-field-input" placeholder="cc@example.com (optional)" autocomplete="off">
+    </div>
+    <div class="composer-field">
+      <label class="composer-field-label" for="composer-subject">Subject</label>
+      <input type="text" id="composer-subject" class="composer-field-input" placeholder="Email subject...">
+    </div>
+
+    <!-- Subject Suggestions -->
+    <div id="subject-suggestions" style="display:none;padding:12px 16px;background:var(--bg-surface-2);border-bottom:1px solid var(--border-subtle)"></div>
+
+    <!-- AI Toolbar -->
+    <div class="composer-ai-toolbar">
+      <div class="text-xs text-muted" style="margin-right:4px;align-self:center">🤖 AI:</div>
+      <button class="btn btn-ghost btn-sm" id="composer-ai-generate" aria-label="Generate email content">Generate</button>
+      <button class="btn btn-ghost btn-sm" id="composer-ai-improve" aria-label="Improve email">Improve</button>
+      <button class="btn btn-ghost btn-sm" id="composer-ai-subject" aria-label="Generate subject">Subject</button>
+      <button class="btn btn-ghost btn-sm" id="composer-ai-analyze" aria-label="Analyze writing score">Analyze</button>
+      <div class="divider" style="height:20px;width:1px;background:var(--border-subtle);margin:0 4px"></div>
+      <div class="text-xs text-muted" style="align-self:center">Tone:</div>
+      <button class="btn btn-ghost btn-sm composer-tone-btn active" data-tone="professional">Professional</button>
+      <button class="btn btn-ghost btn-sm composer-tone-btn" data-tone="friendly">Friendly</button>
+      <button class="btn btn-ghost btn-sm composer-tone-btn" data-tone="formal">Formal</button>
+      <button class="btn btn-ghost btn-sm composer-tone-btn" data-tone="casual">Casual</button>
+    </div>
+
+    <textarea id="composer-body" class="composer-body-area" placeholder="Write your email here, or let AI generate it for you..." aria-label="Email body"></textarea>
+
+    <!-- Writing Analysis -->
+    <div id="writing-analysis-result"></div>
+
+    <!-- Sensitive Warning -->
+    <div id="sensitive-warning"></div>
+
+    <div class="composer-toolbar">
+      <div class="flex gap-2">
+        <button class="btn btn-ghost btn-sm" id="composer-cancel" aria-label="Save as draft">Save Draft</button>
+        <span class="text-xs text-muted" style="align-self:center">Demo: no emails are actually sent</span>
+      </div>
+      <div class="flex gap-2">
+        <button class="btn btn-secondary btn-sm">📎 Attach</button>
+        <button class="btn btn-primary" id="composer-send" aria-label="Send email">📤 Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- COMMAND PALETTE               -->
+<!-- ============================= -->
+<div id="command-palette-overlay" role="dialog" aria-modal="true" aria-label="Command Palette">
+  <div class="command-palette">
+    <div class="command-search-wrap">
+      <span class="command-search-icon" aria-hidden="true">⌨️</span>
+      <input type="text" id="command-search" class="command-search-input" placeholder="Type a command or search..." 
+             aria-label="Command search" autocomplete="off">
+    </div>
+    <div class="command-list" id="command-list" role="listbox" aria-label="Commands"></div>
+    <div class="command-footer">
+      <span class="command-kbd-hint"><kbd>↑↓</kbd> Navigate</span>
+      <span class="command-kbd-hint"><kbd>Enter</kbd> Select</span>
+      <span class="command-kbd-hint"><kbd>Esc</kbd> Close</span>
+      <span class="command-kbd-hint"><kbd>Ctrl+K</kbd> Open</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- TOAST CONTAINER               -->
+<!-- ============================= -->
+<div id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+<!-- ============================= -->
+<!-- SCRIPTS (Load Order Matters)  -->
+<!-- ============================= -->
+<script src="./js/storage.js"></script>
+<script src="./js/i18n.js"></script>
+<script src="./js/security.js"></script>
+<script src="./js/email.js"></script>
+<script src="./js/ai.js"></script>
+<script src="./js/voice.js"></script>
+<script src="./js/analytics.js"></script>
+<script src="./js/calendar.js"></script>
+<script src="./js/search.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/app.js"></script>
+
+<!-- Inline dashboard handler -->
+<script>
+'use strict';
+window.handleDashAsk = async function() {
+  const input = document.getElementById('dash-ask-input');
+  const result = document.getElementById('dash-ask-result');
+  const query = input?.value?.trim();
+  if (!query) return;
+  result.style.display = 'block';
+  result.textContent = 'Analyzing...';
+  await new Promise(r => setTimeout(r, 800));
+  const emails = EmailManager.getAll();
+  const { answer } = AI.askInbox(query, emails);
+  result.textContent = answer;
+};
+</script>
+
+</body>
+</html>
